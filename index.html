@@ -6,7 +6,7 @@
 <title>Shalini &amp; Shubham — Wedding Invitation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
   :root{
     --red:#7d1a24;
@@ -68,7 +68,7 @@
     transition:transform 1s ease .55s;
     box-shadow:0 2px 8px rgba(63,11,16,.15);
   }
-  .env-letter .l-names{font-family:'Pinyon Script',cursive;font-size:26px;color:var(--red)}
+  .env-letter .l-names{font-family:'Playfair Display',serif;font-size:26px;color:var(--red)}
   .env-letter .l-sub{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
   .env-letter.show{transform:translateY(-70px)}
   .env-front{
@@ -123,8 +123,8 @@
     color:var(--gold);margin-bottom:10px;
   }
   h1{
-    font-family:'Pinyon Script',cursive;font-weight:400;
-    color:var(--red);font-size:44px;line-height:1.15;
+    font-family:'Playfair Display',serif;font-weight:600;
+    color:var(--red);font-size:37px;line-height:1.15;
   }
   .amp{color:var(--gold);font-size:36px}
   .nick{font-size:22px;color:var(--ink);opacity:.75}
@@ -223,6 +223,23 @@
     text-transform:uppercase;color:var(--blush);opacity:.7;text-decoration:underline;
   }
 
+
+  /* ---------- language selection ---------- */
+  #languageScreen{
+    position:fixed;inset:0;z-index:65;display:none;
+    align-items:center;justify-content:center;flex-direction:column;
+    padding:28px;background:var(--ivory);text-align:center;
+  }
+  #languageScreen.show{display:flex}
+  #languageScreen h2{font-family:'Playfair Display',serif;font-size:28px;margin-bottom:8px}
+  #languageScreen p{font-size:17px;margin-bottom:24px}
+  .lang-choice{
+    width:220px;margin:7px;padding:13px 18px;border:1px solid var(--red);
+    border-radius:12px;background:var(--red);color:var(--ivory);
+    font-family:inherit;font-size:20px;
+  }
+  .lang-choice.secondary{background:transparent;color:var(--red)}
+
   /* private page */
   #private{
     position:fixed;inset:0;z-index:70;background:var(--ivory);
@@ -253,16 +270,25 @@
       <div class="env-bottom"></div>
       <div class="env-flap"></div>
     </div>
-    <p class="cover-hint">Tap the envelope to open</p>
+    <p class="cover-hint" id="coverHint">Tap the envelope to open</p>
+  </div>
+
+
+  <div id="languageScreen" aria-label="Choose invitation language">
+    <p class="kicker">Shalini &amp; Shubham</p>
+    <h2 id="languageTitle">Choose Your Language</h2>
+    <p id="languageHint">Please select a language to view the invitation.</p>
+    <button class="lang-choice" type="button" onclick="chooseLanguage('en')">English</button>
+    <button class="lang-choice secondary" type="button" onclick="chooseLanguage('hi')">हिन्दी</button>
   </div>
 
   <!-- ================= WELCOME ================= -->
   <section id="welcome">
-    <p class="kicker">Wedding Invitation</p>
+    <p class="kicker" id="welcomeKicker">Wedding Invitation</p>
     <h1>Shalini <span class="amp">&amp;</span> Shubham</h1>
     <p class="nick">(Shalu) &nbsp;·&nbsp; (Bittu)</p>
     <hr class="divider">
-    <p class="invite-line">With great joy, we invite you to celebrate the wedding festivities of Shalini and Shubham.</p>
+    <p class="invite-line" id="welcomeLine">With great joy, we invite you to celebrate the wedding festivities of Shalini and Shubham.</p>
     <svg class="flowers" viewBox="0 0 150 60" fill="none" stroke="#b96a6a" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
       <path d="M20 55 Q35 35 30 18 M30 18 q-7 -2 -8 5 q7 3 8 -5 M30 18 q7 -2 8 5 q-7 3 -8 -5 M30 18 q-1 -8 6 -8 q2 7 -6 8"/>
       <path d="M75 55 Q70 30 78 12 M78 12 q-8 -3 -9 6 q8 4 9 -6 M78 12 q8 -3 9 6 q-8 4 -9 -6 M78 12 q0 -9 7 -8 q1 8 -7 8"/>
@@ -276,8 +302,8 @@
 
   <!-- ================= EVENTS ================= -->
   <section class="section-tint">
-    <p class="kicker">Wedding Functions</p>
-    <h2>The Celebrations</h2>
+    <p class="kicker" id="eventsKicker">Wedding Functions</p>
+    <h2 id="eventsTitle">The Celebrations</h2>
   </section>
   <div class="section-tint">
     <div class="cards" id="cards">
@@ -307,47 +333,33 @@
     <path d="M0 26 V14 Q22 2 45 12 T90 10 T135 14 T180 8 T225 13 T270 9 T315 13 T360 10 V26 Z"/>
   </svg>
 
-  <!-- ================= DATE ================= -->
-  <section>
-    <p class="kicker">Save the Date</p>
-    <h2>27 – 31 January 2027</h2>
-    <a class="action" id="icsBtn" href="#">
-      <svg class="a-icon" viewBox="0 0 44 44" fill="none" stroke="#7d1a24" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="7" y="9" width="30" height="28" rx="4"/><path d="M7 17h30M15 5v7M29 5v7M17 27l4 4 7-8"/></svg>
-      <span><span class="a-title">Add to calendar (.ics)</span><br><span class="a-sub">Downloads a file with all four days</span></span>
-    </a>
-    <a class="action" id="gcalBtn" target="_blank" rel="noopener" href="#">
-      <svg class="a-icon" viewBox="0 0 44 44" fill="none" stroke="#7d1a24" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="7" y="9" width="30" height="28" rx="4"/><path d="M7 17h30M15 5v7M29 5v7M22 22v8M22 22h8"/></svg>
-      <span><span class="a-title">Google Calendar</span><br><span class="a-sub">Adds the festivities week to your Google Calendar</span></span>
-    </a>
-  </section>
-
   <!-- ================= VENUE ================= -->
   <section class="section-tint">
-    <p class="kicker">Venue</p>
-    <h2>Where &amp; When</h2>
+    <p class="kicker" id="venueKicker">Venue</p>
+    <h2 id="venueTitle">Where &amp; When</h2>
     <a class="action" id="mapBtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=DAV+School+Katar+Dehri+On+Sone+Rohtas+Bihar">
       <svg class="a-icon" viewBox="0 0 44 44" fill="none" stroke="#7d1a24" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M22 39s12-11.5 12-21a12 12 0 1 0-24 0c0 9.5 12 21 12 21Z"/><circle cx="22" cy="18" r="4.5"/></svg>
-      <span><span class="a-title">Near DAV School, Katar</span><br><span class="a-sub">Dehri On Sone, Rohtas — open in Google Maps</span></span>
+      <span><span class="a-title" id="mapTitle">Near DAV School, Katar</span><br><span class="a-sub" id="mapSub">Dehri On Sone, Rohtas — open in Google Maps</span></span>
     </a>
-    <p class="invite-line" style="margin-top:20px">Your presence will make our celebrations even more special.</p>
+    <p class="invite-line" id="venueLine" style="margin-top:20px">Your presence will make our celebrations even more special.</p>
   </section>
 
   <!-- ================= RSVP ================= -->
   <section id="rsvp">
-    <p class="kicker">Kindly Respond</p>
-    <h2>RSVP</h2>
+    <p class="kicker" id="rsvpKicker">Kindly Respond</p>
+    <h2 id="rsvpTitle">RSVP</h2>
     <div class="rsvp-box">
-      <label for="rName">Your name</label>
+      <label for="rName" id="nameLabel">Your name</label>
       <input type="text" id="rName" autocomplete="name" placeholder="Full name">
 
-      <label>Will you attend?</label>
+      <label id="attendLabel">Will you attend?</label>
       <div class="yesno">
         <button type="button" id="btnYes">Yes, joyfully</button>
         <button type="button" id="btnNo">No</button>
       </div>
 
       <div id="guestWrap">
-        <label>How many guests (including you)?</label>
+        <label id="guestLabel">How many guests (including you)?</label>
         <div class="guest-row">
           <button type="button" id="gMinus" aria-label="Fewer guests">−</button>
           <input type="number" id="rCount" min="1" max="50" value="1">
@@ -363,8 +375,8 @@
 
   <!-- ================= FOOTER ================= -->
   <footer>
-    <p class="f-line">With love, the families of Shalini &amp; Shubham</p>
-    <a class="f-private" href="#private">Family: guest total</a>
+    <p class="f-line" id="footerLine">With love, the families of Shalini &amp; Shubham</p>
+    <a class="f-private" href="#private" id="privateLink">Family: guest total</a>
   </footer>
 </div>
 
@@ -372,15 +384,15 @@
 <div id="private">
   <div class="p-box">
     <div id="pLogin">
-      <p class="kicker">Family Only</p>
-      <h2>Guest Total</h2>
+      <p class="kicker" id="privateKicker">Family Only</p>
+      <h2 id="privateTitle">Guest Total</h2>
       <input type="password" id="pPass" placeholder="Family password">
       <button class="btn" id="pGo" type="button">Show total</button>
       <div class="status" id="pStatus"></div>
       <button class="p-back" id="pBack" type="button">Back to invitation</button>
     </div>
     <div id="pResult" class="hidden">
-      <p class="kicker">Total guests coming</p>
+      <p class="kicker" id="totalKicker">Total guests coming</p>
       <p class="p-total" id="pTotal">0</p>
       <button class="p-back" id="pBack2" type="button">Back to invitation</button>
     </div>
@@ -403,6 +415,70 @@ const EVENTS = [
   { name: "Barat",  day: 31, month: 1, year: 2027 }
 ];
 
+
+/* ---------- language selection + translations ---------- */
+const translations = {
+  en: {
+    coverHint:"Tap the envelope to open", languageTitle:"Choose Your Language",
+    languageHint:"Please select a language to view the invitation.",
+    welcomeKicker:"Wedding Invitation",
+    welcomeLine:"With great joy, we invite you to celebrate the wedding festivities of Shalini and Shubham.",
+    eventsKicker:"Wedding Functions", eventsTitle:"The Celebrations",
+    venueKicker:"Venue", venueTitle:"Where & When",
+    mapTitle:"Near DAV School, Katar",
+    mapSub:"Dehri On Sone, Rohtas — open in Google Maps",
+    venueLine:"Your presence will make our celebrations even more special.",
+    rsvpKicker:"Kindly Respond", rsvpTitle:"RSVP", nameLabel:"Your name",
+    attendLabel:"Will you attend?", guestLabel:"How many guests (including you)?",
+    footerLine:"With love, the families of Shalini & Shubham",
+    privateLink:"Family: guest total", privateKicker:"Family Only",
+    privateTitle:"Guest Total", pGo:"Show total", pBack:"Back to invitation",
+    totalKicker:"Total guests coming", pBack2:"Back to invitation",
+    yes:"Yes, joyfully", no:"No", save:"Save reply",
+    whatsapp:"Open WhatsApp to send it", fullName:"Full name",
+    fewer:"Fewer guests", more:"More guests"
+  },
+  hi: {
+    coverHint:"निमंत्रण खोलने के लिए लिफाफे पर टैप करें",
+    languageTitle:"अपनी भाषा चुनें",
+    languageHint:"निमंत्रण देखने के लिए भाषा चुनें।",
+    welcomeKicker:"शुभ विवाह निमंत्रण",
+    welcomeLine:"हमें शालिनी और शुभम के विवाह समारोह में आपको आमंत्रित करते हुए बहुत खुशी हो रही है।",
+    eventsKicker:"विवाह के कार्यक्रम", eventsTitle:"शुभ उत्सव",
+    venueKicker:"कार्यक्रम स्थल", venueTitle:"कहाँ और कब",
+    mapTitle:"DAV School के पास, Katar",
+    mapSub:"Dehri On Sone, Rohtas — Google Maps पर देखें",
+    venueLine:"आपकी उपस्थिति हमारे समारोह को और भी खास बनाएगी।",
+    rsvpKicker:"कृपया जवाब दें", rsvpTitle:"उपस्थिति की पुष्टि",
+    nameLabel:"आपका नाम", attendLabel:"क्या आप आएँगे?",
+    guestLabel:"कुल कितने मेहमान (आप सहित)?",
+    footerLine:"शालिनी और शुभम के परिवारों की ओर से स्नेह सहित",
+    privateLink:"परिवार: मेहमानों की कुल संख्या", privateKicker:"केवल परिवार के लिए",
+    privateTitle:"मेहमानों की कुल संख्या", pGo:"कुल संख्या देखें",
+    pBack:"निमंत्रण पर वापस जाएँ", totalKicker:"आने वाले कुल मेहमान",
+    pBack2:"निमंत्रण पर वापस जाएँ", yes:"हाँ, ज़रूर आएँगे", no:"नहीं",
+    save:"जवाब सेव करें", whatsapp:"WhatsApp पर भेजें",
+    fullName:"पूरा नाम", fewer:"मेहमान घटाएँ", more:"मेहमान बढ़ाएँ"
+  }
+};
+function chooseLanguage(lang) {
+  const t = translations[lang] || translations.en;
+  document.documentElement.lang = lang;
+  Object.keys(t).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = t[id];
+  });
+  document.getElementById('btnYes').textContent = t.yes;
+  document.getElementById('btnNo').textContent = t.no;
+  document.getElementById('saveBtn').textContent = t.save;
+  document.getElementById('waAnchor').textContent = t.whatsapp;
+  document.getElementById('rName').placeholder = t.fullName;
+  document.getElementById('gMinus').setAttribute('aria-label', t.fewer);
+  document.getElementById('gPlus').setAttribute('aria-label', t.more);
+  document.getElementById('languageScreen').classList.remove('show');
+  window.inviteLanguage = lang;
+}
+
 /* ---------- envelope + petals ---------- */
 const cover = document.getElementById('cover');
 const envelope = document.getElementById('envelope');
@@ -417,6 +493,7 @@ envelope.addEventListener('click', () => {
   setTimeout(dropPetals, 650);
   setTimeout(() => {
     cover.classList.add('open');
+    document.getElementById('languageScreen').classList.add('show');
     document.body.classList.remove('locked');
   }, 1700);
 });
@@ -447,39 +524,6 @@ cards.addEventListener('scroll', () => {
   const i = Math.round(cards.scrollLeft / (cards.scrollWidth - cards.clientWidth) * (dots.length - 1));
   dots.forEach((d, j) => d.classList.toggle('on', j === Math.min(i, dots.length - 1)));
 });
-
-/* ---------- calendar links ---------- */
-const pad = n => String(n).padStart(2, '0');
-function icsDate(e) { return e.year + pad(e.month) + pad(e.day); }
-function nextDay(e) {
-  const d = new Date(e.year, e.month - 1, e.day + 1);
-  return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
-}
-document.getElementById('icsBtn').addEventListener('click', function (e) {
-  e.preventDefault();
-  let ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Shalini Shubham Wedding//EN\r\n';
-  for (const ev of EVENTS) {
-    ics += 'BEGIN:VEVENT\r\nUID:' + icsDate(ev) + '-shalini-shubham@invite\r\n' +
-      'DTSTAMP:' + icsDate(ev) + 'T000000Z\r\n' +
-      'DTSTART;VALUE=DATE:' + icsDate(ev) + '\r\n' +
-      'DTEND;VALUE=DATE:' + nextDay(ev) + '\r\n' +
-      'SUMMARY:' + ev.name + ' — Shalini & Shubham\r\n' +
-      'DESCRIPTION:Wedding festivities of Shalini (Shalu) & Shubham (Bittu)\r\n' +
-      'END:VEVENT\r\n';
-  }
-  ics += 'END:VCALENDAR';
-  const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-  const a = document.createElement('a');
-  a.href = url; a.download = 'shalini-shubham-wedding.ics';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
-});
-const first = EVENTS[0], last = EVENTS[EVENTS.length - 1];
-document.getElementById('gcalBtn').href =
-  'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' +
-  encodeURIComponent('Wedding festivities — Shalini & Shubham') +
-  '&dates=' + icsDate(first) + '/' + nextDay(last) +
-  '&details=' + encodeURIComponent('Tilak 27 Jan · Haldi 29 Jan · Mehndi 30 Jan · Barat 31 Jan 2027 — Near DAV School, Katar, Dehri On Sone, Rohtas');
 
 /* ---------- RSVP ---------- */
 const rName = document.getElementById('rName');
@@ -512,10 +556,10 @@ function showStatus(text, cls) {
 
 function validate() {
   const name = rName.value.trim();
-  if (!name) { showStatus('Please write your name first.', 'err'); return null; }
-  if (!attending) { showStatus('Please choose Yes or No.', 'err'); return null; }
+  if (!name) { showStatus(window.inviteLanguage === 'hi' ? 'कृपया पहले अपना नाम लिखें।' : 'Please write your name first.', 'err'); return null; }
+  if (!attending) { showStatus(window.inviteLanguage === 'hi' ? 'कृपया हाँ या नहीं चुनें।' : 'Please choose Yes or No.', 'err'); return null; }
   const count = attending === 'no' ? 0 : (parseInt(rCount.value) || 0);
-  if (attending === 'yes' && count < 1) { showStatus('Please set how many guests are coming.', 'err'); return null; }
+  if (attending === 'yes' && count < 1) { showStatus(window.inviteLanguage === 'hi' ? 'कृपया मेहमानों की संख्या चुनें।' : 'Please set how many guests are coming.', 'err'); return null; }
   return { name: name, attending: attending, headCount: count };
 }
 
@@ -526,7 +570,7 @@ async function saveRsvp() {
     showStatus('Not connected yet — the family still needs to finish the setup steps.', 'err');
     return null;
   }
-  showStatus('Saving…', '');
+  showStatus(window.inviteLanguage === 'hi' ? 'सेव हो रहा है…' : 'Saving…', '');
   try {
     const res = await fetch(APPS_SCRIPT_URL, {
       method: 'POST',
@@ -535,7 +579,7 @@ async function saveRsvp() {
     });
     const out = await res.json();
     if (out && out.ok) {
-      showStatus('Saved. Thank you, ' + data.name + '!', 'ok');
+      showStatus((window.inviteLanguage === 'hi' ? 'जवाब सेव हो गया। धन्यवाद, ' : 'Saved. Thank you, ') + data.name + '!', 'ok');
       return data;
     }
     showStatus('Something went wrong — please try again.', 'err');
@@ -582,7 +626,7 @@ document.getElementById('pBack2').addEventListener('click', closePrivate);
 
 document.getElementById('pGo').addEventListener('click', async () => {
   const pass = document.getElementById('pPass').value;
-  if (!pass) { pStatus.textContent = 'Please type the family password.'; pStatus.className = 'status err'; return; }
+  if (!pass) { pStatus.textContent = window.inviteLanguage === 'hi' ? 'कृपया परिवार का पासवर्ड डालें।' : 'Please type the family password.'; pStatus.className = 'status err'; return; }
   if (!APPS_SCRIPT_URL) {
     pStatus.textContent = 'Not connected yet — setup steps not finished.';
     pStatus.className = 'status err';
